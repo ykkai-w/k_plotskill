@@ -1,0 +1,46 @@
+{
+  "case_id": "FORWARD-CN004-cox-coefficients",
+  "title": "多源数据的Knockoff-Cox整合分析模型及其信用违约预警应用",
+  "venue": "统计研究",
+  "year": 2026,
+  "doi": "10.19343/j.cnki.11-1302/c.2026.02.009",
+  "official_source_url": "https://tjyj.cbpt.cnki.net/portal/journal/portal/client/paper/a10c413ac1116996e616c526ca64a579",
+  "printed_page": "127",
+  "source_table": "表5 模型估计结果；变量含义见同页表4",
+  "source_value_definitions": {
+    "beta": "表5括号外的Cox模型系数估计值",
+    "relative_risk": "表5括号内的相对风险exp(beta)，按来源已发表精度转录",
+    "null": "表5中以破折号显示的空项，属于变量选择结果中未列出估计值的位置"
+  },
+  "methods": ["CMCP_Kf0", "CMCP_Kf1"],
+  "datasets": ["D1", "D2"],
+  "variable_definitions": {
+    "X2": "贷款利率",
+    "X5=2": "女性",
+    "X12=2": "职务级别高",
+    "X14": "客户等级，1为白金以上、2为黄金、3为普通",
+    "X1*X2 (X1=2)": "第三产业与贷款利率的交互项"
+  },
+  "rows": [
+    {"variable": "X2", "method": "CMCP_Kf0", "dataset": "D1", "beta": 0.467, "relative_risk": 1.595},
+    {"variable": "X2", "method": "CMCP_Kf0", "dataset": "D2", "beta": 0.677, "relative_risk": 1.968},
+    {"variable": "X2", "method": "CMCP_Kf1", "dataset": "D1", "beta": 0.456, "relative_risk": 1.577},
+    {"variable": "X2", "method": "CMCP_Kf1", "dataset": "D2", "beta": 0.711, "relative_risk": 2.035},
+    {"variable": "X5=2", "method": "CMCP_Kf0", "dataset": "D1", "beta": -0.854, "relative_risk": 0.426},
+    {"variable": "X5=2", "method": "CMCP_Kf0", "dataset": "D2", "beta": null, "relative_risk": null},
+    {"variable": "X5=2", "method": "CMCP_Kf1", "dataset": "D1", "beta": null, "relative_risk": null},
+    {"variable": "X5=2", "method": "CMCP_Kf1", "dataset": "D2", "beta": null, "relative_risk": null},
+    {"variable": "X12=2", "method": "CMCP_Kf0", "dataset": "D1", "beta": 0.991, "relative_risk": 2.693},
+    {"variable": "X12=2", "method": "CMCP_Kf0", "dataset": "D2", "beta": null, "relative_risk": null},
+    {"variable": "X12=2", "method": "CMCP_Kf1", "dataset": "D1", "beta": 0.881, "relative_risk": 2.412},
+    {"variable": "X12=2", "method": "CMCP_Kf1", "dataset": "D2", "beta": null, "relative_risk": null},
+    {"variable": "X14", "method": "CMCP_Kf0", "dataset": "D1", "beta": 0.965, "relative_risk": 2.626},
+    {"variable": "X14", "method": "CMCP_Kf0", "dataset": "D2", "beta": null, "relative_risk": null},
+    {"variable": "X14", "method": "CMCP_Kf1", "dataset": "D1", "beta": 0.898, "relative_risk": 2.454},
+    {"variable": "X14", "method": "CMCP_Kf1", "dataset": "D2", "beta": null, "relative_risk": null},
+    {"variable": "X1*X2 (X1=2)", "method": "CMCP_Kf0", "dataset": "D1", "beta": 0.657, "relative_risk": 1.929},
+    {"variable": "X1*X2 (X1=2)", "method": "CMCP_Kf0", "dataset": "D2", "beta": 0.319, "relative_risk": 1.376},
+    {"variable": "X1*X2 (X1=2)", "method": "CMCP_Kf1", "dataset": "D1", "beta": 0.620, "relative_risk": 1.860},
+    {"variable": "X1*X2 (X1=2)", "method": "CMCP_Kf1", "dataset": "D2", "beta": 0.303, "relative_risk": 1.354}
+  ]
+}

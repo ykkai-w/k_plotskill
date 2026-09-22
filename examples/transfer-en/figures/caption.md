@@ -1,0 +1,1 @@
+Empirical error on the NoA1 instance at budget T = 150 over 1,000 runs. Horizontal bars show the reported 95% Wilson confidence intervals. APGAI, the method proposed in the source paper, is shown in blue. Source: An Anytime Algorithm for Good Arm Identification (2026), Table 12.

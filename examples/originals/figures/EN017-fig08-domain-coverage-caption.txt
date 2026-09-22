@@ -1,0 +1,1 @@
+Domain-level interval coverage by month (01–12), with 166 domains per month. The dashed line marks nominal coverage of 0.50. Approximate digitization of the published figure.

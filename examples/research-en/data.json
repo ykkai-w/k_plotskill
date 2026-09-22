@@ -1,0 +1,95 @@
+{
+  "cases": [
+    {
+      "case_id": "FORWARD-EN015-vocabulary-expansion",
+      "bibliography_id": "EN-015",
+      "language": "en",
+      "title": "Extrapolated Markov Chain Oversampling Method for Imbalanced Text Classification",
+      "venue": "Journal of Machine Learning Research",
+      "year": 2026,
+      "doi": null,
+      "official_source_url": "https://www.jmlr.org/papers/v27/24-0428.html",
+      "pdf_page_1based": 19,
+      "printed_page": "19",
+      "source_table": "Table 7",
+      "task": "Prepare a figure for the results section comparing how the four oversampling configurations expand the minority vocabulary in Reuters titles. Show the relationship between vocabulary expansion and the recall, true-negative rate, and balanced accuracy of identifying words that appear in the held-out minority documents.",
+      "dataset": "Reuters titles",
+      "sampling_ratio": 0.2,
+      "repetitions_per_category": 5,
+      "aggregation": "Macro-averaged across all categories",
+      "source_metric_definitions": {
+        "recall": "Recall for the vocabulary-expansion binary classification task, proportion",
+        "tnr": "True-negative rate for the vocabulary-expansion binary classification task, proportion",
+        "balanced_accuracy": "Balanced accuracy for the vocabulary-expansion binary classification task, proportion",
+        "synthetic_words": "Average number of new words in the oversampled minority vocabulary, words"
+      },
+      "task_definition": "The observations are words in the majority-only vocabulary. A word is labelled positive when it appears in minority-class test documents, and negative otherwise. These metrics evaluate vocabulary expansion rather than document classification.",
+      "rows": [
+        {
+          "method": "EMCO (gamma=1)",
+          "recall": 0.57,
+          "tnr": 0.8,
+          "balanced_accuracy": 0.69,
+          "synthetic_words": 465.68
+        },
+        {
+          "method": "EMCO (gamma=0.1)",
+          "recall": 0.55,
+          "tnr": 0.81,
+          "balanced_accuracy": 0.68,
+          "synthetic_words": 435.85
+        },
+        {
+          "method": "EDA",
+          "recall": 0.09,
+          "tnr": 0.97,
+          "balanced_accuracy": 0.53,
+          "synthetic_words": 71.55
+        },
+        {
+          "method": "DECOM",
+          "recall": 0.93,
+          "tnr": 0.1,
+          "balanced_accuracy": 0.51,
+          "synthetic_words": 2040.21
+        }
+      ]
+    },
+    {
+      "case_id": "TRANSFER-EN017-variance-sensitivity",
+      "bibliography_id": "EN-017",
+      "language": "en",
+      "title": "Simulation-based Calibration of Uncertainty Intervals under Approximate Bayesian Estimation",
+      "venue": "Journal of Machine Learning Research",
+      "year": 2026,
+      "official_source_url": "https://www.jmlr.org/papers/v27/24-1139.html",
+      "pdf_page_1based": 27,
+      "printed_page": "27",
+      "source_table": "Table 4",
+      "task": "Compare the three methods in the variance-sensitivity experiment. Show how closely each method reaches the nominal coverage and how long the corresponding average uncertainty intervals are.",
+      "nominal_coverage": 0.5,
+      "domains": 150,
+      "simulation_runs": 200,
+      "resamples": 500,
+      "true_sigma_squared": 2,
+      "source_table_interpretation": "Coverage is the average coverage proportion; Length is the average uncertainty-interval length. The three rows represent methods, not observations ordered in time.",
+      "rows": [
+        {
+          "method": "Orig Fitted",
+          "coverage": 0.55,
+          "interval_length": 0.929
+        },
+        {
+          "method": "Rescaled",
+          "coverage": 0.508,
+          "interval_length": 0.849
+        },
+        {
+          "method": "Pivot",
+          "coverage": 0.507,
+          "interval_length": 0.847
+        }
+      ]
+    }
+  ]
+}

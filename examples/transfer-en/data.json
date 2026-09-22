@@ -1,0 +1,216 @@
+{
+  "schema_version": "1.0",
+  "cases": [
+    {
+      "case_id": "TRANSFER-CN005-mechanism-combinations",
+      "language": "cn",
+      "title": "多种通胀机制约束的时序卷积网络模型改进及其在CPI预测中的应用",
+      "venue": "统计研究",
+      "year": 2026,
+      "source_table": "表2 前8佳组合预测结果对比",
+      "task": "比较表中8组通胀机制组合与未加入机制的基线在CPI预测中的表现。读者需要识别综合目标较好的组合，并判断它们在误差、趋势一致性和相关性上的表现是否一致。",
+      "source_metric_definitions": {
+        "FinalObj": "论文综合目标；越低越好",
+        "MAE": "平均绝对误差；越低越好",
+        "RMSE": "均方根误差；越低越好",
+        "SMAPE": "对称平均绝对百分比误差；越低越好",
+        "TrendAcc": "趋势一致性准确率；越高越好",
+        "Corr": "皮尔逊相关系数",
+        "lambda": "机制约束权重，不是预测性能指标"
+      },
+      "mechanism_definitions": {
+        "0": "无机制约束的基线",
+        "1": "货币数量论",
+        "2": "成本推动型通胀",
+        "3": "汇率传导型通胀",
+        "4": "通胀惯性"
+      },
+      "rows": [
+        {
+          "combo": "[0]",
+          "lambda": {},
+          "FinalObj": 0.8007,
+          "MAE": 1.6713,
+          "RMSE": 2.095,
+          "SMAPE": 108.1441,
+          "TrendAcc": 0.58,
+          "Corr": -0.2856
+        },
+        {
+          "combo": "[2,3]",
+          "lambda": {
+            "2": 0.14,
+            "3": 0.85
+          },
+          "FinalObj": 0.4277,
+          "MAE": 0.653,
+          "RMSE": 0.8421,
+          "SMAPE": 71.7277,
+          "TrendAcc": 0.52,
+          "Corr": 0.8193
+        },
+        {
+          "combo": "[3,4]",
+          "lambda": {
+            "3": 0.92,
+            "4": 0.8
+          },
+          "FinalObj": 0.4446,
+          "MAE": 0.7768,
+          "RMSE": 0.9185,
+          "SMAPE": 78.9899,
+          "TrendAcc": 0.48,
+          "Corr": 0.8113
+        },
+        {
+          "combo": "[1,2,3,4]",
+          "lambda": {
+            "1": 0.07,
+            "2": 0.08,
+            "3": 0.72,
+            "4": 0.93
+          },
+          "FinalObj": 0.4893,
+          "MAE": 0.7467,
+          "RMSE": 0.8969,
+          "SMAPE": 79.3897,
+          "TrendAcc": 0.44,
+          "Corr": 0.7984
+        },
+        {
+          "combo": "[1,4]",
+          "lambda": {
+            "1": 0.06,
+            "4": 0.87
+          },
+          "FinalObj": 0.49,
+          "MAE": 0.9281,
+          "RMSE": 1.1101,
+          "SMAPE": 86.3674,
+          "TrendAcc": 0.5,
+          "Corr": 0.6259
+        },
+        {
+          "combo": "[1,3,4]",
+          "lambda": {
+            "1": 0.28,
+            "3": 0.99,
+            "4": 0.87
+          },
+          "FinalObj": 0.4969,
+          "MAE": 0.9274,
+          "RMSE": 1.1235,
+          "SMAPE": 86.4478,
+          "TrendAcc": 0.5,
+          "Corr": 0.6735
+        },
+        {
+          "combo": "[2,3,4]",
+          "lambda": {
+            "2": 0,
+            "3": 0.64,
+            "4": 0.28
+          },
+          "FinalObj": 0.5237,
+          "MAE": 0.9969,
+          "RMSE": 1.1711,
+          "SMAPE": 95.5618,
+          "TrendAcc": 0.54,
+          "Corr": 0.5416
+        },
+        {
+          "combo": "[1,2,4]",
+          "lambda": {
+            "1": 0.01,
+            "2": 0.08,
+            "4": 0.78
+          },
+          "FinalObj": 0.5447,
+          "MAE": 0.9508,
+          "RMSE": 1.1695,
+          "SMAPE": 83.1036,
+          "TrendAcc": 0.42,
+          "Corr": 0.5882
+        },
+        {
+          "combo": "[4]",
+          "lambda": {
+            "4": 0.71
+          },
+          "FinalObj": 0.5506,
+          "MAE": 1.0615,
+          "RMSE": 1.232,
+          "SMAPE": 93.3553,
+          "TrendAcc": 0.48,
+          "Corr": 0.4869
+        }
+      ],
+      "doi": "10.19343/j.cnki.11-1302/c.2026.02.010"
+    },
+    {
+      "case_id": "TRANSFER-EN016-zero-error-intervals",
+      "language": "en",
+      "title": "An Anytime Algorithm for Good Arm Identification",
+      "venue": "Journal of Machine Learning Research",
+      "year": 2026,
+      "source_table": "Table 12",
+      "task": "Compare empirical error and its reported uncertainty for the eight algorithms on the NoA1 instance at a budget of T=150 over 1000 runs.",
+      "rows": [
+        {
+          "algorithm": "APGAI",
+          "error": 0,
+          "lower": 0,
+          "upper": 0.004
+        },
+        {
+          "algorithm": "PKGAI(APT_P)",
+          "error": 0,
+          "lower": 0,
+          "upper": 0.004
+        },
+        {
+          "algorithm": "PKGAI(LCB-G)",
+          "error": 0,
+          "lower": 0,
+          "upper": 0.004
+        },
+        {
+          "algorithm": "PKGAI(UCB)",
+          "error": 0,
+          "lower": 0,
+          "upper": 0.004
+        },
+        {
+          "algorithm": "PKGAI(Unif)",
+          "error": 0.002,
+          "lower": 0.0005,
+          "upper": 0.007
+        },
+        {
+          "algorithm": "SH-G",
+          "error": 0,
+          "lower": 0,
+          "upper": 0.004
+        },
+        {
+          "algorithm": "SR-G",
+          "error": 0.007,
+          "lower": 0.003,
+          "upper": 0.01
+        },
+        {
+          "algorithm": "Unif",
+          "error": 0.005,
+          "lower": 0.002,
+          "upper": 0.01
+        }
+      ],
+      "instance": "NoA1",
+      "budget_T": 150,
+      "runs": 1000,
+      "interval_type": "95% Wilson confidence interval",
+      "source_interval_precision": "Point estimates and interval endpoints are transcribed at the published precision.",
+      "official_source_url": "https://www.jmlr.org/papers/v27/24-0680.html"
+    }
+  ]
+}
