@@ -1,12 +1,12 @@
 # k_plotskill
 
-面向量化金融、统计与机器学习等领域的中英文学术绘图。
+k_plotskill 是一个中英文学术绘图 skill。给出数据、想展示的结果和图宽，就能生成绘图代码，调整配色、标注和版式，检查导出后的图表是否清晰。
 
-Chinese and English academic figures for quantitative finance, statistics, machine learning, and related fields.
+k_plotskill is a skill for creating academic figures in Chinese and English. Give it your data, the result you want to show, and the figure width. It generates plotting code, adjusts colors, labels, and layout, and checks the exported figure for readability.
 
-k_plotskill 是供 Codex、Claude Code 等 AI 大模型使用的学术绘图 skill。它从顶刊论文的图表复现与对照中训练绘图方法，覆盖图型选择、文字取舍、配色、论文版面和导出检查。给模型数据、研究目的和图宽，就可以按规范生成代码，查看成图并继续修改。中英文共用一个文件，可以直接查看[使用方法](#使用方法)、[原刊与复现图对照](#原刊与复现图对照)和[参考文献](#参考文献)。
+[使用方法](#使用方法) · [原刊与复现图对照](#原刊与复现图对照) · [参考文献](#参考文献)
 
-k_plotskill is an academic plotting skill for Codex, Claude Code, and other AI models. Its plotting methods are trained through reproducing figures from leading journals and comparing the results with the originals. It covers chart selection, concise labels, colors, publication layout, and export checks. Provide data, a research purpose, and the intended figure width; the model can then generate code, inspect the figure, and revise it. Chinese and English tasks share one file. See [Usage](#使用方法), [Published and reproduced figures](#原刊与复现图对照), and [References](#参考文献).
+[Usage](#使用方法) · [Published and reproduced figures](#原刊与复现图对照) · [References](#参考文献)
 
 [English skill instructions](SKILL.en.md) are also available. Load either language edition; both cover Chinese and English figure tasks.
 
@@ -643,10 +643,6 @@ Related resources
 
 The bibliography is also available as a [CSV file](data/papers.csv). For academic writing, see [k_writingskill](https://github.com/ykkai-w/k_writingskill). The project uses the [MIT license](LICENSE).
 
-## 作者
+## 作者 / Author
 
-Author
-
-[Kai](https://github.com/ykkai-w)，CAU，金融学与数据科学在读。联系邮箱 [ykai.w@outlook.com](mailto:ykai.w@outlook.com)，其他项目见 [GitHub](https://github.com/ykkai-w) 和 [DMR-ML](https://dmrml.cn)。
-
-[Kai](https://github.com/ykkai-w), studying Finance and Data Science at CAU. Contact [ykai.w@outlook.com](mailto:ykai.w@outlook.com). Other projects are on [GitHub](https://github.com/ykkai-w) and [DMR-ML](https://dmrml.cn).
+Kai · [ykai.w@outlook.com](mailto:ykai.w@outlook.com) · [GitHub](https://github.com/ykkai-w) · [DMR-ML](https://dmrml.cn)
