@@ -1,10 +1,10 @@
 ---
-name: kaiplot
+name: k-plotskill
 description: >-
   Use this skill whenever the user wants to create publication-quality charts, plots, or data visualizations for academic papers, journals, or research reports — using Matplotlib or Plotly. Triggers include any mention of 'academic chart', 'publication figure', 'journal-quality plot', 'Nature figure', 'Science figure', 'matplotlib', 'plotly', forest plot, heatmap, time series visualization, financial charts (equity curves, drawdown, Sharpe ratio), residual diagnostics, S-curve fitting, multi-panel layout, or any request for professional data visualization with a scholarly aesthetic. This skill covers TWO publication paradigms: Nature/Science/Cell (Arial sans-serif + editable SVG) and Springer/Elsevier/Wiley (Times serif + high-DPI PNG). Default to Springer paradigm (small canvas, Times) unless the user explicitly targets Nature-family journals. Use this skill even for casual requests like 'make a chart' or 'visualize this data' — default to academic style unless told otherwise.
 ---
 
-# kaiplot — 学术级可视化 Skill
+# k_plotskill — 学术级可视化 Skill
 
 ## 绘图原则（优先于下文示例中的默认值）
 

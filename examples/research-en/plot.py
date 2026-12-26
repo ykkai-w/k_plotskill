@@ -1,12 +1,12 @@
 """
-Publication figures (kaiplot, Paradigm B: Times serif, compact single-column canvas)
+Publication figures (k_plotskill, Paradigm B: Times serif, compact single-column canvas)
 for two result cases:
 
   FORWARD-EN015-vocabulary-expansion : vocabulary expansion vs. word-level metrics
   TRANSFER-EN017-variance-sensitivity: coverage vs. nominal level, and interval length
 
 build_figures(payload) -> {case_id: matplotlib.figure.Figure}
-Each returned Figure carries a ``kaiplot_caption`` string attribute.
+Each returned Figure carries a ``k_plotskill_caption`` string attribute.
 No file I/O, no show/savefig, no network access.
 """
 
@@ -135,7 +135,7 @@ def _fig_vocabulary(case):
     ax_bot.text(-0.175, 1.0, '(b)', transform=ax_bot.transAxes,
                 fontsize=9, fontweight='bold', ha='left', va='bottom')
 
-    fig.kaiplot_caption = (
+    fig.k_plotskill_caption = (
         'Vocabulary expansion and word-level identification for four oversampling '
         'configurations on Reuters titles. Observations are words of the majority-only '
         'vocabulary, and a word is positive when it occurs in minority-class test '
@@ -199,7 +199,7 @@ def _fig_variance(case):
     ax_a.set_yticklabels(names, fontsize=8)
     ax_b.tick_params(axis='y', labelleft=False)
 
-    fig.kaiplot_caption = (
+    fig.k_plotskill_caption = (
         'Coverage and length of three uncertainty-interval methods under approximate '
         'Bayesian estimation. (a) Average coverage proportion; '
         'the dashed line is the nominal level of {nom:.2f}. '

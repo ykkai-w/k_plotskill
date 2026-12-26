@@ -1,4 +1,4 @@
-"""Publication figures for three digitized cases (kaiplot, paradigm B: Times + compact canvas).
+"""Publication figures for three digitized cases (k_plotskill, paradigm B: Times + compact canvas).
 
 build_figures(payload) -> {case_id: matplotlib.figure.Figure}
 No file I/O, no network, no savefig, no show.
@@ -216,7 +216,7 @@ def _event_curve(case):
         _bind_cjk(fig, cjk)                    # 绑定后再交由调用方布局/导出
 
     prune_txt = ('，虚线为剪枝位置 t = %s' % _fmt_num(prune)) if prune is not None else ''
-    fig.kaiplot_caption = (
+    fig.k_plotskill_caption = (
         '累计值为索引不大于 t 的事件 SHAP 贡献之和%s。数据由原刊图近似取数。' % prune_txt
     )
     return fig
@@ -289,7 +289,7 @@ def _budget_curves(case):
                    bbox_to_anchor=(0.53, 1.01), ncol=max(len(order), 1), frameon=False,
                    fontsize=7.5, handlelength=1.9, handletextpad=0.4, columnspacing=1.2)
 
-    fig.kaiplot_caption = (
+    fig.k_plotskill_caption = (
         'Empirical anytime error probability on two Gaussian instances. '
         '(a) μ ∈ {0.55, 0.45}¹⁰, three good arms, θ = 0.5; '
         '(b) μ = −(0.1, 0.4, 0.5, 0.6), θ = 0. '
@@ -386,7 +386,7 @@ def _coverage_facets(case):
                    bbox_to_anchor=(0.56, 1.005), ncol=max(len(order), 1), frameon=False,
                    fontsize=7.3, handlelength=1.2, handletextpad=0.3, columnspacing=1.0)
 
-    fig.kaiplot_caption = (
+    fig.k_plotskill_caption = (
         'Domain-level interval coverage by month (01–12), with 166 domains per month. '
         'The dashed line marks nominal coverage of 0.50. '
         'Approximate digitization of the published figure.'

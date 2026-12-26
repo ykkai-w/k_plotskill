@@ -22,7 +22,7 @@ def main():
         fig.savefig(args.output / f"{name}.svg", bbox_inches="tight", facecolor="white")
         if args.highres:
             fig.savefig(args.output / f"{name}-1200dpi.png", dpi=1200, bbox_inches="tight", facecolor="white")
-        (args.output / f"{name}-caption.md").write_text(fig.kaiplot_caption + "\n", encoding="utf-8")
+        (args.output / f"{name}-caption.md").write_text(fig.k_plotskill_caption + "\n", encoding="utf-8")
         plt.close(fig)
         print(name)
 

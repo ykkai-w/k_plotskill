@@ -1,12 +1,12 @@
-# kai-plot
+# k_plotskill
 
 面向量化金融、统计与机器学习等领域的中英文学术绘图。
 
 Chinese and English academic figures for quantitative finance, statistics, machine learning, and related fields.
 
-kaiplot 是供 Codex、Claude Code 等 AI 大模型使用的学术绘图 skill。它从顶刊论文的图表复现与对照中训练绘图方法，覆盖图型选择、文字取舍、配色、论文版面和导出检查。给模型数据、研究目的和图宽，就可以按规范生成代码，查看成图并继续修改。中英文共用一个文件，可以直接查看[使用方法](#使用方法)、[原刊与复现图对照](#原刊与复现图对照)和[参考文献](#参考文献)。
+k_plotskill 是供 Codex、Claude Code 等 AI 大模型使用的学术绘图 skill。它从顶刊论文的图表复现与对照中训练绘图方法，覆盖图型选择、文字取舍、配色、论文版面和导出检查。给模型数据、研究目的和图宽，就可以按规范生成代码，查看成图并继续修改。中英文共用一个文件，可以直接查看[使用方法](#使用方法)、[原刊与复现图对照](#原刊与复现图对照)和[参考文献](#参考文献)。
 
-kaiplot is an academic plotting skill for Codex, Claude Code, and other AI models. Its plotting methods are trained through reproducing figures from leading journals and comparing the results with the originals. It covers chart selection, concise labels, colors, publication layout, and export checks. Provide data, a research purpose, and the intended figure width; the model can then generate code, inspect the figure, and revise it. Chinese and English tasks share one file. See [Usage](#使用方法), [Published and reproduced figures](#原刊与复现图对照), and [References](#参考文献).
+k_plotskill is an academic plotting skill for Codex, Claude Code, and other AI models. Its plotting methods are trained through reproducing figures from leading journals and comparing the results with the originals. It covers chart selection, concise labels, colors, publication layout, and export checks. Provide data, a research purpose, and the intended figure width; the model can then generate code, inspect the figure, and revise it. Chinese and English tasks share one file. See [Usage](#使用方法), [Published and reproduced figures](#原刊与复现图对照), and [References](#参考文献).
 
 [English skill instructions](SKILL.en.md) are also available. Load either language edition; both cover Chinese and English figure tasks.
 
@@ -14,9 +14,9 @@ kaiplot is an academic plotting skill for Codex, Claude Code, and other AI model
 
 How the skill is trained
 
-项目沿用 [kai-writing](https://github.com/ykkai-w/kai-writing) 的200篇中英文参考论文，从中选择适合绘图任务的材料，提取数据、比较对象、指标定义、坐标尺度与实验条件，让模型按当前规范复现，再与原刊图表逐项比较。只把顶刊图片交给模型概括配色和字体，很难知道这些特征能否用于另一组数据。这里先把论文报告的数值与含义作为核对依据，再比较信息怎样安排、文字是否简洁、不同方法是否容易辨认，以及缩到论文版面后能否读清。
+项目沿用 [k_writingskill](https://github.com/ykkai-w/k_writingskill) 的200篇中英文参考论文，从中选择适合绘图任务的材料，提取数据、比较对象、指标定义、坐标尺度与实验条件，让模型按当前规范复现，再与原刊图表逐项比较。只把顶刊图片交给模型概括配色和字体，很难知道这些特征能否用于另一组数据。这里先把论文报告的数值与含义作为核对依据，再比较信息怎样安排、文字是否简洁、不同方法是否容易辨认，以及缩到论文版面后能否读清。
 
-The project uses the same 200 Chinese and English reference papers as [kai-writing](https://github.com/ykkai-w/kai-writing). From papers suitable for plotting tasks, it extracts data, comparison objects, metric definitions, axis scales, and experimental conditions. The model reproduces the figures using the current rules, then compares them with the published figures item by item. Simply asking AI to summarize colors and fonts from journal figures does not establish whether those choices will work on another dataset. Here, the reported values and their meanings provide the basis for checking, followed by comparisons of information organization, label brevity, method distinguishability, and readability at publication size.
+The project uses the same 200 Chinese and English reference papers as [k_writingskill](https://github.com/ykkai-w/k_writingskill). From papers suitable for plotting tasks, it extracts data, comparison objects, metric definitions, axis scales, and experimental conditions. The model reproduces the figures using the current rules, then compares them with the published figures item by item. Simply asking AI to summarize colors and fonts from journal figures does not establish whether those choices will work on another dataset. Here, the reported values and their meanings provide the basis for checking, followed by comparisons of information organization, label brevity, method distinguishability, and readability at publication size.
 
 ![本skill的训练流程](assets/workflow.png)
 
@@ -24,9 +24,9 @@ The project uses the same 200 Chinese and English reference papers as [kai-writi
 
 Each round checks the data and scales first, then inspects the saved images. Unnecessary annotations, oversized canvases, small text, and scatter layers that obscure other methods are addressed through specific edits, reruns, and visual checks. Effective changes are incorporated into the rules and examples before trying new data. Clear choices in published figures are used as references, while weaker choices are revised. The result is a set of loadable plotting methods, runnable code, and example figures. See the [development notes](docs/DEVELOPMENT.md).
 
-这套反馈思路也受到了笔者读过的两项研究的启发。David Silver 与 Richard S. Sutton 在 [Welcome to the Era of Experience](https://storage.googleapis.com/deepmind-media/Era-of-Experience%20/The%20Era%20of%20Experience%20Paper.pdf) 中讨论了智能体通过行动及其结果积累经验的学习方式。[FunSearch](https://doi.org/10.1038/s41586-023-06924-6) 则将语言模型生成的候选程序交给评估器运行，再把较好的结果用于下一轮生成。kaiplot 将这种生成、检验、修改的思路用于绘图，数值核对与实际看图共同提供反馈。这套流程也可供其他方向的 skill 开发参考，欢迎结合各自的材料和任务交流改进。
+这套反馈思路也受到了笔者读过的两项研究的启发。David Silver 与 Richard S. Sutton 在 [Welcome to the Era of Experience](https://storage.googleapis.com/deepmind-media/Era-of-Experience%20/The%20Era%20of%20Experience%20Paper.pdf) 中讨论了智能体通过行动及其结果积累经验的学习方式。[FunSearch](https://doi.org/10.1038/s41586-023-06924-6) 则将语言模型生成的候选程序交给评估器运行，再把较好的结果用于下一轮生成。k_plotskill 将这种生成、检验、修改的思路用于绘图，数值核对与实际看图共同提供反馈。这套流程也可供其他方向的 skill 开发参考，欢迎结合各自的材料和任务交流改进。
 
-This feedback approach was also inspired by two works the author read. In [Welcome to the Era of Experience](https://storage.googleapis.com/deepmind-media/Era-of-Experience%20/The%20Era%20of%20Experience%20Paper.pdf), David Silver and Richard S. Sutton discuss agents learning through actions and their consequences. [FunSearch](https://doi.org/10.1038/s41586-023-06924-6) runs candidate programs generated by a language model through an evaluator and uses better programs in subsequent rounds. kaiplot applies this generate–check–revise process to plotting, using both numerical checks and visual inspection as feedback. The workflow can also inform skill development in other areas. Contributions based on other materials and tasks are welcome.
+This feedback approach was also inspired by two works the author read. In [Welcome to the Era of Experience](https://storage.googleapis.com/deepmind-media/Era-of-Experience%20/The%20Era%20of%20Experience%20Paper.pdf), David Silver and Richard S. Sutton discuss agents learning through actions and their consequences. [FunSearch](https://doi.org/10.1038/s41586-023-06924-6) runs candidate programs generated by a language model through an evaluator and uses better programs in subsequent rounds. k_plotskill applies this generate–check–revise process to plotting, using both numerical checks and visual inspection as feedback. The workflow can also inform skill development in other areas. Contributions based on other materials and tasks are welcome.
 
 ## 具体改了哪些问题
 
@@ -92,9 +92,9 @@ Usage
 
 **② Provide the materials.** Attach data files or result tables and specify the research purpose, comparisons, metric meanings, target language, and figure width. Include an existing figure if available, identifying groups, intervals, scales, and method names that must be retained.
 
-**③ 指定出图要求。** 可以这样说明。“先完整读取 kaiplot/SKILL.md。按这份数据比较三种模型在不同预测期的误差，中文标签，论文单栏使用。必要定义放入图注。运行代码并查看成图，调整后交付代码、图注、SVG和高分辨率PNG。”
+**③ 指定出图要求。** 可以这样说明。“先完整读取 k_plotskill/SKILL.md。按这份数据比较三种模型在不同预测期的误差，中文标签，论文单栏使用。必要定义放入图注。运行代码并查看成图，调整后交付代码、图注、SVG和高分辨率PNG。”
 
-**③ Specify the output.** For example: “Read kaiplot/SKILL.md in full. Use these data to compare three models’ errors across forecast horizons. Use Chinese labels and a single-column paper layout. Put necessary definitions in the caption. Run the code and inspect the figure, then revise and deliver the code, caption, SVG, and high-resolution PNG.”
+**③ Specify the output.** For example: “Read k_plotskill/SKILL.md in full. Use these data to compare three models’ errors across forecast horizons. Use Chinese labels and a single-column paper layout. Put necessary definitions in the caption. Run the code and inspect the figure, then revise and deliver the code, caption, SVG, and high-resolution PNG.”
 
 **④ 查看成图。** 按论文中的实际大小查看，核对数值、单位、方法对应和区间，再看文字、图例与留白。附带的[导出检查](references/EXPORT_CHECKS.md)可辅助定位字号、字体和遮挡问题。项目中的示例也可以直接运行。
 
@@ -117,9 +117,9 @@ The examples use Python 3.11 or later, NumPy, and Matplotlib. English text prefe
 
 Published and reproduced figures
 
-下面展示的是复现与对照的过程。先提取论文中的数据、指标含义、坐标尺度和实验条件，再让模型按 kaiplot 编写绘图代码、生成新图，与原刊图逐项比较，并据此修订规范。训练对象是依据数据和研究设定作图的方法，而不是对原图做美化处理。两例的曲线与散点均从原图矢量对象近似取数、按原轴刻度校准，沿用原有线性尺度；每组按相同宽度展示，便于比较信息表达、方法辨识、文字与排版。
+下面展示的是复现与对照的过程。先提取论文中的数据、指标含义、坐标尺度和实验条件，再让模型按 k_plotskill 编写绘图代码、生成新图，与原刊图逐项比较，并据此修订规范。训练对象是依据数据和研究设定作图的方法，而不是对原图做美化处理。两例的曲线与散点均从原图矢量对象近似取数、按原轴刻度校准，沿用原有线性尺度；每组按相同宽度展示，便于比较信息表达、方法辨识、文字与排版。
 
-The following examples show reproduction and comparison. Data, metric meanings, axis scales, and experimental conditions are first extracted from a paper. The model uses kaiplot to write plotting code and generate a new figure, then compares it item by item with the published figure to inform revisions to the rules. The training concerns how to plot from data and research settings, not how to beautify an existing image. In both examples, curves and scatter points were approximately recovered from vector objects in the original figures, calibrated against the original ticks, and plotted on the original linear scales. Each pair is displayed at equal width to compare information, method identification, text, and layout.
+The following examples show reproduction and comparison. Data, metric meanings, axis scales, and experimental conditions are first extracted from a paper. The model uses k_plotskill to write plotting code and generate a new figure, then compares it item by item with the published figure to inform revisions to the rules. The training concerns how to plot from data and research settings, not how to beautify an existing image. In both examples, curves and scatter points were approximately recovered from vector objects in the original figures, calibrated against the original ticks, and plotted on the original linear scales. Each pair is displayed at equal width to compare information, method identification, text, and layout.
 
 ### 算法误差曲线
 
@@ -129,7 +129,13 @@ An Anytime Algorithm for Good Arm Identification 的 Figure 2 比较四种算法
 
 Figure 2 of An Anytime Algorithm for Good Arm Identification compares the empirical errors of four algorithms on two Gaussian instances. The reproduction combines two legends into one and distinguishes algorithms by color and line style. Each panel retains its own budget range and error scale, allowing step changes and continuous declines to be matched directly.
 
-![论文原图与 kaiplot 复现的算法误差曲线](assets/paper-comparison-curves.png)
+**原图 · Original**
+
+<img src="assets/paper-originals/anytime-error.png" width="100%" alt="算法误差曲线原图">
+
+**k_plotskill 复现 · Reproduction**
+
+<img src="examples/originals/figures/EN016-fig02-anytime-error.png" width="100%" alt="k_plotskill 复现的算法误差曲线">
 
 原图 © 2026 Marc Jourdan、Andrée Delahaye-Duriez、Clémence Réda，[JMLR 27(19), Figure 2](https://www.jmlr.org/papers/v27/24-0680.html)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。查看[原图](assets/paper-originals/anytime-error.png)、[复现图](examples/originals/figures/EN016-fig02-anytime-error.png)、[图注](examples/originals/figures/EN016-fig02-anytime-error-caption.txt)与[绘图代码](examples/originals/plot.py)。
 
@@ -143,7 +149,13 @@ Simulation-based Calibration of Uncertainty Intervals under Approximate Bayesian
 
 Figure 8 of Simulation-based Calibration of Uncertainty Intervals under Approximate Bayesian Estimation compares domain-level coverage for three methods over twelve months. The reproduction keeps the four-column, three-row month arrangement, using a white background and light grid to reduce distraction. Blue, orange, and purple are combined with marker shapes and hollow/filled symbols to distinguish methods. One legend above the panels identifies them, and a thin dashed line marks nominal coverage of 0.50.
 
-![论文原图与 kaiplot 复现的月度覆盖率](assets/paper-comparison-months.png)
+**原图 · Original**
+
+<img src="assets/paper-originals/monthly-coverage.png" width="100%" alt="月度区间覆盖率原图">
+
+**k_plotskill 复现 · Reproduction**
+
+<img src="examples/originals/figures/EN017-fig08-domain-coverage.png" width="100%" alt="k_plotskill 复现的月度区间覆盖率">
 
 原图 © 2026 Terrance D. Savitsky、Julie Gershunskaya，[JMLR 27(20), Figure 8](https://www.jmlr.org/papers/v27/24-1139.html)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。查看[原图](assets/paper-originals/monthly-coverage.png)、[复现图](examples/originals/figures/EN017-fig08-domain-coverage.png)、[图注](examples/originals/figures/EN017-fig08-domain-coverage-caption.txt)与[取数数据](examples/originals/data.json)。两组图的作者信息与修改说明见[原图来源](docs/FIGURE_CREDITS.md)。
 
@@ -627,9 +639,9 @@ The set contains 195 journal articles, one advance-online journal article, two c
 
 Related resources
 
-书目另提供 [CSV文件](data/papers.csv)。学术写作见 [kai-writing](https://github.com/ykkai-w/kai-writing)。项目采用 [MIT 许可证](LICENSE)。
+书目另提供 [CSV文件](data/papers.csv)。学术写作见 [k_writingskill](https://github.com/ykkai-w/k_writingskill)。项目采用 [MIT 许可证](LICENSE)。
 
-The bibliography is also available as a [CSV file](data/papers.csv). For academic writing, see [kai-writing](https://github.com/ykkai-w/kai-writing). The project uses the [MIT license](LICENSE).
+The bibliography is also available as a [CSV file](data/papers.csv). For academic writing, see [k_writingskill](https://github.com/ykkai-w/k_writingskill). The project uses the [MIT license](LICENSE).
 
 ## 作者
 

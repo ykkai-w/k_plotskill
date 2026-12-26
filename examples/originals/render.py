@@ -36,7 +36,7 @@ def main():
             fig.savefig(args.output / f"{cid}.svg", facecolor="white", bbox_inches="tight")
             if args.highres:
                 fig.savefig(args.output / f"{cid}-1200dpi.png", dpi=1200, facecolor="white", bbox_inches="tight")
-            (args.output / f"{cid}-caption.txt").write_text(fig.kaiplot_caption + "\n", encoding="utf-8")
+            (args.output / f"{cid}-caption.txt").write_text(fig.k_plotskill_caption + "\n", encoding="utf-8")
             plt.close(fig)
         report[cid] = {"readability": check, "warnings": sorted({str(w.message) for w in caught})}
     (args.output / "run.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")

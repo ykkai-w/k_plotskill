@@ -101,7 +101,7 @@ def draw_cn(case, stage):
     scaled[:, :4] = 1 - scaled[:, :4]
     weights = np.array([[r["lambda"].get(str(k), np.nan) for k in range(1, 5)] for r in rows])
     fig = plt.figure(figsize=(7, 4.55))
-    fig.kaiplot_serif_font_file = font_manager.findfont(
+    fig.k_plotskill_serif_font_file = font_manager.findfont(
         font_manager.FontProperties(family="serif"), fallback_to_default=False)
     # Fixed layout keeps the final exported canvas exactly seven inches wide.
     ax = fig.add_axes([.102, .19, .55, .635])
@@ -202,7 +202,7 @@ def save(fig, out, tag, check, highres):
               "actual_delivery_height_inches": float(fig.get_figheight()),
               "actual_minimum_print_fontsize_pt_at_7in": min(text_sizes),
               "actual_maximum_print_fontsize_pt_at_7in": max(text_sizes),
-              "serif_font": fig.kaiplot_serif_font_file,
+              "serif_font": fig.k_plotskill_serif_font_file,
               "render_warnings": list(dict.fromkeys(str(w.message) for w in caught)),
               "plotted_object_validation": check, "tight_bbox_diagnostic": diagnostic,
               "delivered_files": [str(p) for p in paths]}
